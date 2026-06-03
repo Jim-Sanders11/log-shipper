@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "log-shipper"
+version = "1.0.0"
+description = "Tail log files and ship them to a sink with at-least-once delivery, batching, backpressure, and resumable checkpoints."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Jim Sanders" },
+]
+keywords = ["logging", "observability", "tail", "shipper", "asyncio"]
+dependencies = [
+    "aiohttp>=3.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+log-shipper = "logshipper.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Jim-Sanders11/log-shipper"
+Repository = "https://github.com/Jim-Sanders11/log-shipper"
+Issues = "https://github.com/Jim-Sanders11/log-shipper/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/logshipper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
